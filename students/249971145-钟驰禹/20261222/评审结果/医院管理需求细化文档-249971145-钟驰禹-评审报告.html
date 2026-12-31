@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医院管理需求细化文档-249971145-钟驰禹.md 评审报告</title>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0;
+  --card:#f6f8fa; --green:#1a7f37; --amber:#9a6700; --red:#cf222e;
+  --blue:#0969da; --orange:#bc4c00; --gray:#6e7781;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+  font-size:16px;line-height:1.75;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 30px 80px;}
+header.top{border-bottom:3px solid var(--blue);padding-bottom:14px;margin-bottom:18px;}
+h1{font-size:28px;margin:0 0 6px;}
+.sub{color:var(--muted);font-size:15px;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);
+  padding:10px 0;margin-bottom:20px;z-index:9;}
+nav a{display:inline-block;margin:0 12px 0 0;color:var(--blue);text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+section{margin:0 0 34px;scroll-margin-top:60px;}
+h2{font-size:22px;margin:0 0 14px;padding-left:10px;border-left:5px solid var(--blue);}
+h3{font-size:18px;margin:20px 0 8px;}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:15px;
+  table-layout:fixed;word-break:break-word;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+th{background:var(--card);font-weight:600;}
+.badge{display:inline-block;padding:3px 12px;border-radius:14px;color:#fff;font-size:15px;font-weight:600;}
+.pass{background:var(--green)} .conditional{background:var(--amber)} .reject{background:var(--red)}
+.sev{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-size:14px;}
+.sev-阻断{background:var(--red)} .sev-严重{background:var(--orange)}
+.sev-一般{background:var(--blue)} .sev-建议{background:var(--gray)}
+code{background:#eef1f4;padding:1px 6px;border-radius:4px;font-size:14px;}
+blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;}
+.kpi{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 6px;}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-width:130px;}
+.kpi b{display:block;font-size:24px;}
+.bar{background:#eaeef2;border-radius:6px;height:12px;overflow:hidden;}
+.bar span{display:block;height:100%;background:var(--blue);}
+.ok{color:var(--green);font-weight:600}.fail{color:var(--red);font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px;}
+.diff{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  overflow:auto;font-size:13px;line-height:1.65;font-family:Consolas,"Courier New",monospace;}
+.diff-add{display:block;background:#e6ffec;color:#116329;}
+.diff-del{display:block;background:#ffebe9;color:#cf222e;}
+.diff-hunk{display:block;color:#0969da;font-weight:600;}
+.diff-ctx{display:block;color:#59636e;}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);margin:10px 0;}
+@media print{nav{display:none} section{page-break-inside:avoid} body{font-size:14px}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>医院管理需求细化文档-249971145-钟驰禹.md 需求评审报告</h1>
+<div class="sub">模块：医院管理 ｜ 评审日期：2026-12-28 ｜ 评审工具：requirement-review 规则引擎</div>
+</header>
+<nav>
+<a href="#summary">评审结论</a>
+<a href="#diff">前后对比</a>
+<a href="#scores">六维评分</a>
+<a href="#stats">问题分布</a>
+<a href="#findings">问题清单</a>
+<a href="#highlights">需求质量亮点</a>
+<a href="#revision">需求说明修订结果</a>
+<a href="#selfcheck">自校验结果</a>
+<a href="#basis">评审依据</a>
+</nav>
+<section id="summary"><h2>评审结论</h2>
+<p>结论：<span class="badge pass">通过</span> ｜ 总分：<b>100.0</b> / 100</p>
+<div class="kpi">
+<div><b>0</b>阻断</div>
+<div><b>0</b>严重</div>
+<div><b>0</b>一般</div>
+<div><b>0</b>建议</div>
+</div>
+<div class="note">医院管理需求细化文档-249971145-钟驰禹.md 共 0 条问题（阻断 0、严重 0、一般 0、建议 0）。未发现阻断与严重问题，可用于测试设计。</div>
+</section>
+<section id="diff"><h2>与上次评审对比</h2>
+<p>已检测到上次评审报告，以下为本次评审与上次评审的前后对比。</p>
+<table><tr><th style="width:22%">指标</th><th>上次评审</th><th>本次评审</th><th>变化</th></tr>
+<tr><td>结论</td><td>退回修改</td><td>通过</td><td>已变化</td></tr>
+<tr><td>总分</td><td>82.3</td><td>100.0</td><td>+17.7</td></tr>
+<tr><td>问题总数</td><td>11</td><td>0</td><td>-11</td></tr>
+<tr><td>阻断</td><td>0</td><td>0</td><td>+0</td></tr>
+<tr><td>严重</td><td>6</td><td>0</td><td>-6</td></tr>
+<tr><td>一般</td><td>3</td><td>0</td><td>-3</td></tr>
+<tr><td>建议</td><td>2</td><td>0</td><td>-2</td></tr>
+</table>
+<h3>已解决问题（上次有、本次无，共 11 条）</h3>
+<table><tr><th style="width:24%">规则编号</th><th>上次问题与影响</th></tr>
+<tr><td>RQ-STRUCT-12</td><td>未声明跨模块依赖，联动类用例必然遗漏</td></tr>
+<tr><td>RQ-FUNC-01</td><td>异常覆盖不全，缺少：重复提交</td></tr>
+<tr><td>RQ-SEC-01</td><td>安全措施不足，仅命中：无</td></tr>
+<tr><td>RQ-DATA-01</td><td>字段表没有必填列，空值用例无法设计</td></tr>
+<tr><td>RQ-TEST-01</td><td>待确认项缺少建议口径或确认方（6 行），无法关闭</td></tr>
+<tr><td>RQ-UNV-01</td><td>提到性能但没有任何数字指标，性能测试无法设计</td></tr>
+<tr><td>RQ-DATA-04</td><td>涉及敏感字段但未说明脱敏与加密要求</td></tr>
+<tr><td>RQ-FUNC-03</td><td>提到删除但未定义删除策略，关联数据与唯一键复用无法验证</td></tr>
+<tr><td>RQ-FUNC-02</td><td>存在启用/停用状态但未定义状态流转与生效时点</td></tr>
+<tr><td>RQ-STRUCT-10</td><td>版本与变更信息不完整，缺少：变更记录</td></tr>
+<tr><td>RQ-AMB-04</td><td>文档使用 UC/FR/Q 等代号但无术语表，外部读者无法准确理解</td></tr>
+</table>
+<h3>新增问题（上次无、本次有，共 0 条）</h3>
+<div class="note">没有新增问题。</div>
+<h3>仍存在的问题（两次评审都有，共 0 条）</h3>
+<div class="note">上次的问题已全部解决。</div>
+<h3>需求文档 md 修改对比</h3>
+<details><summary>查看需求文档 md 逐行修改明细（新增 147 行，删除 44 行）</summary><pre class="diff"><span class="diff-ctx">--- 上次评审版本</span>
+<span class="diff-ctx">+++ 本次评审版本</span>
+<span class="diff-hunk">@@ -1,11 +1,14 @@</span>
+<span class="diff-ctx"> # 医院管理需求细化文档</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-&gt; 学号：249971145  </span>
+<span class="diff-del">-&gt; 姓名：钟驰禹  </span>
+<span class="diff-del">-&gt; 行政班级：24软工14班  </span>
+<span class="diff-del">-&gt; 教学班：2组E  </span>
+<span class="diff-del">-&gt; 日期：2026-12-22</span>
+<span class="diff-add">+&gt; 学号：249971145&lt;br&gt;</span>
+<span class="diff-add">+&gt; 姓名：钟驰禹&lt;br&gt;</span>
+<span class="diff-add">+&gt; 行政班级：24软工14班&lt;br&gt;</span>
+<span class="diff-add">+&gt; 教学班：2组E&lt;br&gt;</span>
+<span class="diff-add">+&gt; 编写人：钟驰禹&lt;br&gt;</span>
+<span class="diff-add">+&gt; 编写日期：2026-12-22&lt;br&gt;</span>
+<span class="diff-add">+&gt; 修订日期：2026-12-28&lt;br&gt;</span>
+<span class="diff-add">+&gt; 版本：V1.1</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-&gt; 内容依据本人的《需求提取文档》及对应 SRS 用例整理。“原文明确”可直接作为验收依据；“细化建议”须经产品、开发、测试三方确认后，才能转为正式验收标准。</span>
+<span class="diff-add">+&gt; 内容依据本人的《需求提取文档》及对应 SRS 用例整理。“原文明确”可直接作为验收依据；带 `[待确认：Q-xx]` 的内容为建议口径，须经对应确认方关闭后，才能转为正式验收标准。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-ctx"> &gt; 需求来源：UC-ORG-01；TR-ORG-01-01～03</span>
+<span class="diff-hunk">@@ -15,53 +18,153 @@</span>
+<span class="diff-ctx"> | 项目 | 内容 |</span>
+<span class="diff-ctx"> |:---|:---|</span>
+<span class="diff-del">-| 参与者 | 已登录且具备医院信息管理权限的科室负责人 |</span>
+<span class="diff-add">+| 参与者 | 已登录并具有医院信息管理权限的科室负责人 |</span>
+<span class="diff-ctx"> | 原文功能 | 查看本院名称、等级、地址、联系方式、logo；编辑保存；上传医院 logo 与资质图片 |</span>
+<span class="diff-ctx"> | 原文异常 | 必填信息缺失时提示补充 |</span>
+<span class="diff-del">-| 不在本模块 | 医院的新增、删除、多院切换，原 UC-ORG-01 未明确，不默认扩展 |</span>
+<span class="diff-add">+| 不在本模块 | 原 UC-ORG-01 未明确医院新增、删除、多院切换，本期不默认扩展，边界建议见 Q-09 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## **2 字段与校验规则**</span>
+<span class="diff-add">+### **1.1 功能点清单**</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-| 字段/对象 | 原文明确规则 | 细化建议（待确认） | 关联测试需求 |</span>
+<span class="diff-add">+| 功能编号 | 功能名称 | 功能说明 | 参与者 | 来源 |</span>
+<span class="diff-add">+|:---|:---|:---|:---|:---|</span>
+<span class="diff-add">+| F-ORG-01 | 查看本院资料 | 展示当前操作者所属医院的文本资料、logo、资质图片 | 授权科室负责人 | UC-ORG-01 |</span>
+<span class="diff-add">+| F-ORG-02 | 编辑本院资料 | 修改可编辑字段并保存，保留未修改字段的原值 | 授权科室负责人 | UC-ORG-01 |</span>
+<span class="diff-add">+| F-ORG-03 | 上传医院文件 | 上传、预览、替换 logo，上传、预览、删除资质图片 | 授权科室负责人 | UC-ORG-01；文件规则见 Q-03 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **2 跨模块依赖**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 依赖模块或数据 | 本模块使用方式 | 依赖异常时的处理 |</span>
+<span class="diff-add">+|:---|:---|:---|</span>
+<span class="diff-add">+| 账号与登录态 | 识别操作者身份，确定当前所属医院 | 未登录或登录态失效时禁止查看、保存、上传，页面跳转登录页 |</span>
+<span class="diff-add">+| 科室与角色权限 | 校验科室负责人的医院管理权限及数据范围 | 权限数据不存在或权限被停用时拒绝操作，不返回医院资料 |</span>
+<span class="diff-add">+| 医院等级字典 | 提供可选择的医院等级及状态 | 字典项不存在或已停用时禁止作为新值保存，处理规则见 R-ORG-06 |</span>
+<span class="diff-add">+| 文件存储服务 | 保存并读取 logo、资质图片 | 文件不可读取时保留文本资料展示并标记文件加载失败，不使用其他医院文件替代 |</span>
+<span class="diff-add">+| 操作日志服务 | 记录保存、替换、删除资质图片、越权尝试的结果 | 日志写入失败不伪造成功记录，是否阻断主业务由院方安全规范确认 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **3 字段与校验规则**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 字段/对象 | 类型 | 必填 | 校验/长度/格式 | 默认值或来源 | 关联测试需求 |</span>
+<span class="diff-add">+|:---|:---|:---|:---|:---|:---|</span>
+<span class="diff-add">+| 医院名称 | 文本 | 是 | 去除首尾空格后为 2～100 个字符，纯空格视为空 `[待确认：Q-01]` | 已保存的本院资料 | TR-ORG-01-01～02 |</span>
+<span class="diff-add">+| 医院等级 | 字典项 | 建议必填 `[待确认：Q-01]` | 仅允许选择状态为启用的现有字典项，状态流转见 R-ORG-06 | 医院等级字典 | TR-ORG-01-01～02 |</span>
+<span class="diff-add">+| 地址 | 文本 | 建议必填 `[待确认：Q-01]` | 去除首尾空格后为 1～200 个字符，纯空格视为空 | 已保存的本院资料 | TR-ORG-01-01～02 |</span>
+<span class="diff-add">+| 联系方式 | 文本 | 建议必填 `[待确认：Q-01]` | 支持 11 位手机号或带区号座机号，具体表达式见 Q-02 | 已保存的本院资料 | TR-ORG-01-02 |</span>
+<span class="diff-add">+| logo | 图片文件 | 选填 | 建议仅支持 JPG、PNG，单文件不超过 5MB，校验真实文件内容 `[待确认：Q-03]` | 默认为空，读取本院已保存 logo | TR-ORG-01-01、03 |</span>
+<span class="diff-add">+| 资质图片 | 图片或 PDF 文件 | 选填 | 建议仅支持 JPG、PNG、PDF，单文件不超过 10MB，总数不超过 10 个 `[待确认：Q-03]` | 默认为空，读取本院已保存文件 | TR-ORG-01-03 |</span>
+<span class="diff-add">+| 医院记录标识 | 系统标识 | 系统生成 | 页面不可编辑，保存与上传请求必须校验其属于当前操作者所属医院 | 账号所属医院关系 | TR-ORG-01-01～03 |</span>
+<span class="diff-add">+| 资料版本号 | 整数 | 系统生成 | 初始值由系统生成，每次保存成功递增，用于识别并发编辑冲突 | 医院资料记录 | TR-ORG-01-02 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **4 功能处理与业务规则**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+1. **R-ORG-01 数据读取**：进入页面时只展示当前操作者所属医院的资料。文本值与已保存数据一致，文件只能读取本院关联文件。</span>
+<span class="diff-add">+2. **R-ORG-02 保存生效**：编辑合法信息后保存，文本与文件变更作为一次保存处理。保存成功后重新进入页面仍显示新值，未修改字段保持不变。</span>
+<span class="diff-add">+3. **R-ORG-03 校验失败保护**：必填信息缺失、格式非法或文件校验失败时，页面指出具体字段，本次修改不生效，上一次有效资料不被覆盖。</span>
+<span class="diff-add">+4. **R-ORG-04 文件保存失败处理**：上传成功但医院资料保存失败时，新文件不得显示为已生效。建议清理本次新增且未关联医院记录的文件，保留原有效文件 `[待确认：Q-04]`。</span>
+<span class="diff-add">+5. **R-ORG-05 并发与防重**：建议采用资料版本号识别并发编辑，后提交者收到版本冲突提示，系统不覆盖先保存的有效内容。同一次提交的重复请求只处理一次，并返回首次处理结果 `[待确认：Q-05]`。</span>
+<span class="diff-add">+6. **R-ORG-06 字典状态流转**：医院等级字典只有启用、停用两种状态，状态流转为“启用→停用”或“停用→启用”，由字典管理模块触发。建议状态变更从下一次请求开始生效；已停用等级可用于历史资料展示，但编辑保存时必须改选启用等级。字典状态不改变账号登录能力 `[待确认：Q-10]`。</span>
+<span class="diff-add">+7. **R-ORG-07 单院与删除边界**：建议本期仅维护当前账号所属的一家医院，不提供医院新增、物理删除、逻辑删除、多院切换。医院记录不存在删除后唯一键复用场景，关联文件只能在更换或删除对应文件时处理 `[待确认：Q-09]`。</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **5 异常与边界**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 异常编号 | 异常场景与输入 | 系统处理与可观察结果 | 关联规则 |</span>
+<span class="diff-ctx"> |:---|:---|:---|:---|</span>
+<span class="diff-del">-| 医院名称 | 本院信息展示名称；必填信息缺失时提示 | 必填，去除首尾空格后 2～100 个字符，纯空格视为空 | TR-ORG-01-01～02 |</span>
+<span class="diff-del">-| 医院等级 | 页面展示医院等级 | 从已启用的医院等级字典中选择，不允许提交不存在的字典值 | TR-ORG-01-01～02 |</span>
+<span class="diff-del">-| 地址 | 页面展示并可编辑地址 | 建议必填，最长 200 个字符；具体必填清单由产品确认 | TR-ORG-01-01～02 |</span>
+<span class="diff-del">-| 联系方式 | 页面展示并可编辑联系方式 | 按确认后的手机号或座机规则校验；非法格式不保存 | TR-ORG-01-02 |</span>
+<span class="diff-del">-| logo | 展示本院 logo，支持上传 | 建议支持 JPG/PNG，单文件不超过 5MB；校验真实文件内容而非只校验扩展名 | TR-ORG-01-01、03 |</span>
+<span class="diff-del">-| 资质图片 | 支持上传医院资质图片 | 建议支持 JPG/PNG/PDF；数量、单文件大小及是否可删除需产品确认 | TR-ORG-01-03 |</span>
+<span class="diff-add">+| AB-ORG-01 | 必填为空，或必填文本仅包含空格 | 阻止保存，逐字段提示为空原因，上一次有效资料不变 | R-ORG-03 |</span>
+<span class="diff-add">+| AB-ORG-02 | 当前医院已有有效资料时，绕过页面提交会导致重复医院记录的请求 | 按全院唯一约束拒绝请求；全院范围内医院名称判重时去除首尾空格并忽略大小写；本模块不删除医院，不涉及删除后复用 `[待确认：Q-09]` | R-ORG-07 |</span>
+<span class="diff-add">+| AB-ORG-03 | 文本格式非法、文本超长、文件类型不符、文件超限或文件内容损坏 | 阻止保存并指出具体字段或文件，原有效资料与原文件不变 | R-ORG-03 |</span>
+<span class="diff-add">+| AB-ORG-04 | 未登录、登录态失效、无权限或跨医院越权调用查看、保存、上传接口 | 页面未登录时跳转登录页；接口拒绝请求；医院资料与文件均无变化，越权尝试写入审计日志 | R-ORG-01；安全规则 S-ORG-01～02 |</span>
+<span class="diff-add">+| AB-ORG-05 | 医院等级、所属医院或权限依赖不存在、已停用、已删除 | 阻止保存并提示具体依赖异常，不以其他依赖值替代，不写入部分资料 | R-ORG-06；依赖章节 |</span>
+<span class="diff-add">+| AB-ORG-06 | 同一编辑请求被重复提交，或网络重试携带同一请求标识 | 按幂等规则只执行一次，返回首次处理结果，不重复替换文件 `[待确认：Q-05]` | R-ORG-05 |</span>
+<span class="diff-add">+| AB-ORG-07 | 文件已上传但医院资料保存失败 | 本次文本与文件变更均不生效，按 Q-04 处理未关联文件，原有效资料仍可查看 | R-ORG-04 |</span>
+<span class="diff-add">+| AB-ORG-08 | 两名负责人基于同一版本先后保存不同内容 | 首次合法保存成功，后提交者收到版本冲突提示，后提交内容不覆盖首次结果 `[待确认：Q-05]` | R-ORG-05 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## **3 功能处理与保存规则**</span>
+<span class="diff-add">+## **6 权限与数据安全**</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-1. 进入页面时只展示当前操作者有权维护的本院资料，图片可正常加载，字段值与已保存数据一致。</span>
+<span class="diff-del">-2. 编辑合法信息后保存，重新进入页面仍显示新值；图片与医院记录保持正确关联。</span>
+<span class="diff-del">-3. 必填信息缺失或文件校验失败时，页面指出具体字段，不覆盖上一次有效资料。</span>
+<span class="diff-del">-4. 上传成功但医院资料保存失败时不得留下被误认为已生效的图片；文件清理或重试规则待开发说明。</span>
+<span class="diff-del">-5. 原文未定义并发编辑优先级，建议后保存者能看到版本冲突提示，避免无提示覆盖。</span>
+<span class="diff-add">+| 角色或访问情形 | 查看本院资料 | 编辑本院资料 | 上传或替换文件 | 删除资质图片 | 数据范围 |</span>
+<span class="diff-add">+|:---|:---|:---|:---|:---|:---|</span>
+<span class="diff-add">+| 具有医院管理权限的科室负责人 | 允许 | 允许 | 允许 | 允许，需二次确认 | 当前账号所属医院 |</span>
+<span class="diff-add">+| 无医院管理权限的科室负责人 | 按产品确认的只读范围执行 | 拒绝 | 拒绝 | 拒绝 | 不开放维护接口 |</span>
+<span class="diff-add">+| 普通医护 | 按原系统展示入口执行 | 拒绝 | 拒绝 | 拒绝 | 无医院维护范围 |</span>
+<span class="diff-add">+| 患者 | 仅查看原系统公开的院区信息 | 拒绝 | 拒绝 | 拒绝 | 不开放资质文件 |</span>
+<span class="diff-add">+| 未登录用户 | 跳转登录页 | 拒绝 | 拒绝 | 拒绝 | 不返回非公开资料 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## **4 权限与数据安全**</span>
+<span class="diff-add">+1. **S-ORG-01 登录与越权校验**：未登录或会话超时访问维护页面时跳转登录页，接口返回未认证结果；已登录但无权限时返回无权限结果。保存、上传、文件读取均在服务端校验操作者、角色权限、医院数据范围，越权请求写入审计日志。</span>
+<span class="diff-add">+2. **S-ORG-02 敏感操作二次确认**：覆盖已有 logo、删除资质图片前展示操作对象与影响，操作者再次确认后才执行；重复确认不得产生第二次删除。</span>
+<span class="diff-add">+3. **S-ORG-03 传输与存储保护**：页面、保存、上传、文件读取请求使用 HTTPS 加密通道。联系方式加密存储；无医院管理权限的展示页仅显示前 3 位与后 4 位，其余字符脱敏；日志不记录完整联系方式，导出内容采用相同脱敏规则。</span>
+<span class="diff-add">+4. **S-ORG-04 文件访问控制**：文件地址不得暴露可遍历的存储路径。每次读取资质文件均校验访问范围，禁止读取其他医院文件；logo 与资质图片的展示范围按 Q-06 确认。</span>
+<span class="diff-add">+5. **S-ORG-05 操作审计**：记录操作者、操作时间、医院记录标识、操作类型、变更字段名、处理结果、失败原因，不记录文件内容与完整联系方式。日志保留时长按 Q-07 确认。</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-| 检查点 | 预期结果 |</span>
+<span class="diff-add">+## **7 非功能需求**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 类别 | 可验证要求 | 关联事项 |</span>
+<span class="diff-add">+|:---|:---|:---|</span>
+<span class="diff-add">+| 性能 | 在 20 并发、1 条医院记录、10 个资质文件的数据量下，进入医院管理页面的 95% 请求响应时间不超过 2 秒 | Q-08 |</span>
+<span class="diff-add">+| 性能 | 在 20 并发、单条医院记录文本总量不超过 1000 个字符的数据量下，保存医院资料的 95% 请求响应时间不超过 3 秒 | Q-08 |</span>
+<span class="diff-add">+| 性能 | 在 20 并发、每个请求上传 1 个 5MB 合法 logo 的数据量下，上传接口的 95% 请求响应时间不超过 5 秒 | Q-08 |</span>
+<span class="diff-add">+| 可靠性 | 医院资料保存失败时，本次文本与文件变更均不生效，上一次有效资料保持可读取 | Q-04 |</span>
+<span class="diff-add">+| 兼容性 | 验收环境覆盖 Chrome、Edge 当前发布版本与前一个主版本，页面分辨率覆盖 1366×768、1920×1080 | Q-08 |</span>
+<span class="diff-add">+| 可维护性 | 保存、文件替换、资质删除、越权尝试均产生带医院记录标识与结果的审计日志，可按操作者、时间范围检索 | Q-07 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **8 验收场景**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 细化编号 | 场景与输入 | 可观察的预期结果 | 关联需求 |</span>
+<span class="diff-add">+|:---|:---|:---|:---|</span>
+<span class="diff-add">+| AR-ORG-01-01 | 授权负责人进入医院管理页面 | 名称、等级、地址、联系方式、logo 与已保存资料一致，文件仅属于本院 | F-ORG-01；TR-ORG-01-01 |</span>
+<span class="diff-add">+| AR-ORG-01-02 | 修改合法字段，保存后重新进入页面 | 新值持久化，未修改字段保持原值 | F-ORG-02；TR-ORG-01-02 |</span>
+<span class="diff-add">+| AR-ORG-01-03 | 将确认的必填字段置空或输入纯空格 | 提示具体必填字段，原有效资料不被覆盖 | R-ORG-03；TR-ORG-01-02 |</span>
+<span class="diff-add">+| AR-ORG-01-04 | 上传符合 Q-03 的 logo 和资质图片 | 上传、预览、保存成功，文件关联本院 | F-ORG-03；TR-ORG-01-03 |</span>
+<span class="diff-add">+| AR-ORG-01-05 | 上传超限、伪造扩展名或损坏文件 | 拒绝文件并说明原因，原有效文件不被替换 | AB-ORG-03；TR-ORG-01-03 |</span>
+<span class="diff-add">+| AR-ORG-01-06 | 无权限用户直接请求编辑或上传接口 | 服务端拒绝请求，医院资料与文件均无变化，生成越权审计记录 | S-ORG-01；TR-NFR-SEC-03 |</span>
+<span class="diff-add">+| AR-ORG-01-07 | 上传成功后从原系统公开页面或授权页面查看 | 展示范围符合 Q-06，不出现跨医院文件 | S-ORG-04；TR-ORG-01-03 |</span>
+<span class="diff-add">+| AR-ORG-01-08 | 同一请求重复提交，网络异常后使用同一请求标识重试 | 仅处理一次，返回首次处理结果，不产生重复文件或错误保存状态 | AB-ORG-06；TR-ORG-01-02～03 |</span>
+<span class="diff-add">+| AR-ORG-01-09 | 两名负责人基于同一版本先后保存 | 后提交者收到版本冲突提示，首次有效保存结果不被覆盖 | AB-ORG-08；TR-ORG-01-02 |</span>
+<span class="diff-add">+| AR-ORG-01-10 | 未登录或会话超时后访问维护页面 | 跳转登录页，不返回非公开医院资料 | S-ORG-01；TR-NFR-SEC-03 |</span>
+<span class="diff-add">+| AR-ORG-01-11 | 覆盖已有 logo 或删除资质图片后取消二次确认 | 不执行覆盖或删除，原文件仍可读取 | S-ORG-02；TR-ORG-01-03 |</span>
+<span class="diff-add">+| AR-ORG-01-12 | 选择已停用或不存在的医院等级保存 | 阻止保存并提示字典状态，历史有效资料不被覆盖 | R-ORG-06；TR-ORG-01-02 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **9 测试数据**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 数据类别 | 数据内容 |</span>
+<span class="diff-ctx"> |:---|:---|</span>
+<span class="diff-del">-| 无医院管理权限的负责人 | 不显示维护入口，直接调用保存或上传接口也应被拒绝 |</span>
+<span class="diff-del">-| 医护、患者 | 不能修改医院资料或上传资质图片 |</span>
+<span class="diff-del">-| 图片访问 | 不使用可遍历地址暴露其他机构资质文件；访问范围按院内安全规范确认 |</span>
+<span class="diff-del">-| 操作审计 | 建议记录操作者、时间、变更字段和结果，日志不记录不必要的敏感文件内容 |</span>
+<span class="diff-add">+| 医院资料 | 完整合法资料、缺少必填项资料、纯空格文本、长度边界文本、超长文本 |</span>
+<span class="diff-add">+| 联系方式 | 合法手机号、合法座机号、非法位数、非法字符 |</span>
+<span class="diff-add">+| 文件 | 合法 JPG、合法 PNG、合法 PDF、超限文件、损坏文件、伪造扩展名文件 |</span>
+<span class="diff-add">+| 账号权限 | 授权负责人、无权限负责人、普通医护、患者、未登录用户、会话超时用户 |</span>
+<span class="diff-add">+| 依赖数据 | 启用等级、停用等级、不存在的字典项、无效所属医院、失效权限 |</span>
+<span class="diff-add">+| 并发数据 | 相同资料版本的两份不同修改、相同请求标识的重复请求 |</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-## **5 验收场景**</span>
+<span class="diff-add">+## **10 待确认事项清单**</span>
+<span class="diff-ctx"> </span>
+<span class="diff-del">-| 细化编号 | 场景与输入 | 可观察的预期结果 | 关联测试需求 |</span>
+<span class="diff-add">+| 编号 | 待确认事项 | 建议口径 | 确认方 | 是否阻断用例设计 |</span>
+<span class="diff-add">+|:---|:---|:---|:---|:---|</span>
+<span class="diff-add">+| Q-01 | 医院名称、等级、地址、联系方式、logo、资质图片的完整必填清单 | 医院名称必填；等级、地址、联系方式必填；logo、资质图片选填 | 产品 | 否，先按建议口径设计，验收基线前关闭 |</span>
+<span class="diff-add">+| Q-02 | 联系方式允许的手机号、座机号格式 | 手机号为 11 位数字；座机号允许 3～4 位区号、连字符、7～8 位号码 | 产品 | 否，先按建议口径设计 |</span>
+<span class="diff-add">+| Q-03 | logo、资质图片的类型、大小、数量、替换、删除规则 | logo 支持 JPG/PNG、单文件不超过 5MB；资质支持 JPG/PNG/PDF、单文件不超过 10MB、总数不超过 10 个；替换 logo 与删除资质需二次确认 | 产品 | 否，先按建议口径设计 |</span>
+<span class="diff-add">+| Q-04 | 文件上传成功但资料保存失败后的清理方式 | 本次文本与文件均不生效，清理本次新增且未关联医院记录的文件，保留原有效文件 | 开发 | 否，可按建议口径设计失败与重试用例 |</span>
+<span class="diff-add">+| Q-05 | 并发编辑与重复提交的处理口径 | 使用资料版本号阻止后提交内容无提示覆盖；相同请求标识只处理一次并返回首次结果 | 产品、开发 | 否，先按建议口径设计 |</span>
+<span class="diff-add">+| Q-06 | logo 与资质图片的访问范围 | logo 按原系统公开范围展示；资质图片仅允许本院授权管理人员查看，禁止患者与跨医院用户访问 | 产品 | 否，先按建议口径设计权限用例 |</span>
+<span class="diff-add">+| Q-07 | 审计日志保留时长与日志服务失败策略 | 建议日志保留不少于 180 天；日志写入失败时记录系统错误，由院方确认是否阻断保存 | 产品、院方安全负责人、开发 | 否，保留时长不影响操作结果用例设计 |</span>
+<span class="diff-add">+| Q-08 | 性能指标与兼容性验收环境 | 采用第 7 章的 20 并发、响应时间、数据量指标，覆盖指定浏览器版本与分辨率 | 产品、测试 | 否，先按建议口径设计非功能用例 |</span>
+<span class="diff-add">+| Q-09 | 单院边界、全院唯一约束、删除边界 | 本期仅维护当前所属医院，不开放新增、物理删除、逻辑删除、多院切换；医院名称全院唯一，判重忽略大小写与首尾空格 | 产品 | 否，先按建议口径设计接口防绕过用例 |</span>
+<span class="diff-add">+| Q-10 | 医院等级状态流转及历史数据处理 | 启用与停用可相互流转，下一次请求开始生效；历史值可展示，编辑保存时必须改选启用等级，不影响账号登录 | 产品、开发 | 否，先按建议口径设计状态用例 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **11 术语与缩写**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 术语或代号 | 含义 |</span>
+<span class="diff-add">+|:---|:---|</span>
+<span class="diff-add">+| SRS | 软件需求规格说明书 |</span>
+<span class="diff-add">+| UC | Use Case，用例编号 |</span>
+<span class="diff-add">+| TR | Test Requirement，测试需求编号 |</span>
+<span class="diff-add">+| F-ORG | 医院管理模块功能点编号 |</span>
+<span class="diff-add">+| R-ORG | 医院管理模块业务规则编号 |</span>
+<span class="diff-add">+| AB-ORG | 医院管理模块异常与边界场景编号 |</span>
+<span class="diff-add">+| AR-ORG | 医院管理模块验收场景编号 |</span>
+<span class="diff-add">+| Q | 待确认事项编号 |</span>
+<span class="diff-add">+| logo | 医院标识图片 |</span>
+<span class="diff-add">+| 幂等 | 同一请求重复到达时只产生一次业务变更 |</span>
+<span class="diff-add">+| 全院唯一 | 在当前医院范围内执行判重；若后续开放多院，则由产品重新定义全院与多院判重边界 |</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+## **12 变更记录**</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+| 版本 | 日期 | 变更内容 | 编写或修订人 |</span>
+<span class="diff-ctx"> |:---|:---|:---|:---|</span>
+<span class="diff-del">-| AR-ORG-01-01 | 进入医院管理页面 | 名称、等级、地址、联系方式、logo 展示完整且与数据一致 | TR-ORG-01-01 |</span>
+<span class="diff-del">-| AR-ORG-01-02 | 修改合法字段并保存后重新进入 | 保存成功，新值持久化，未修改字段保持不变 | TR-ORG-01-02 |</span>
+<span class="diff-del">-| AR-ORG-01-03 | 将确认的必填字段置空或输入纯空格 | 提示补充具体字段，原有效资料不被覆盖 | TR-ORG-01-02 |</span>
+<span class="diff-del">-| AR-ORG-01-04 | 上传合法 logo 和资质图片 | 上传、预览和保存正常，图片关联本院 | TR-ORG-01-03 |</span>
+<span class="diff-del">-| AR-ORG-01-05 | 上传超限、伪造扩展名或损坏文件 | 按确认规则拒绝，不能替换原有效图片 | TR-ORG-01-03 |</span>
+<span class="diff-del">-| AR-ORG-01-06 | 无权限用户直接请求编辑或上传接口 | 后端拒绝且医院资料、图片均无变化 | TR-NFR-SEC-03 |</span>
+<span class="diff-del">-| AR-ORG-01-07 | 上传成功后在患者端或相关页面查看 | 展示范围符合设计，不出现图片串院或无法访问 | TR-ORG-01-03 |</span>
+<span class="diff-del">-| AR-ORG-01-08 | 连续提交或网络异常后重试 | 不产生无法识别的重复图片和错误保存状态 | TR-ORG-01-02～03 |</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-## **6 测试数据与待确认项**</span>
+<span class="diff-del">-</span>
+<span class="diff-del">-- 测试数据：完整医院资料、缺少必填项资料、正常 JPG/PNG、超限文件、损坏文件、无权限负责人账号。</span>
+<span class="diff-del">-- 待产品确认：是否仅维护一家医院、完整必填字段、联系方式格式、图片类型/大小/数量、资质图片访问范围。</span>
+<span class="diff-del">-- 待开发说明：文件存储路径、保存失败清理、图片缓存刷新和并发编辑处理。</span>
+<span class="diff-add">+| V1.0 | 2026-12-22 | 根据 UC-ORG-01 与测试需求整理医院管理需求初稿 | 钟驰禹 |</span>
+<span class="diff-add">+| V1.1 | 2026-12-28 | 根据需求评审报告补充功能编号、跨模块依赖、字段必填与类型、六类异常、安全措施、量化非功能指标、状态流转、删除边界、待确认清单、术语与变更记录 | 钟驰禹 |</span></pre></details>
+</section>
+<section id="scores"><h2>六维评分</h2><table>
+<tr><th>维度</th><th>权重</th><th>得分</th><th>进度</th><th>主要扣分依据</th></tr>
+<tr><td>结构与完整性</td><td>25%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>无歧义与一致性</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可验证与可测试</td><td>20%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>数据与约束</td><td>15%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>非功能与安全</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+<tr><td>可追溯与变更受控</td><td>10%</td><td>100</td><td><div class="bar"><span style="width:100%"></span></div></td><td>无扣分项</td></tr>
+</table>
+<div class="note">评分只反映可机械判定的问题；人工复核补充的语义问题计入结论与问题清单，不修改脚本分数。</div>
+</section>
+<section id="stats"><h2>问题分布</h2>
+<h3>按级别</h3><table><tr><th>级别</th><th>数量</th><th>占比</th></tr>
+<tr><td><span class="sev sev-阻断">阻断</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-严重">严重</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-一般">一般</span></td><td>0</td><td>0%</td></tr>
+<tr><td><span class="sev sev-建议">建议</span></td><td>0</td><td>0%</td></tr>
+</table>
+<h3>按类别</h3><table><tr><th>维度</th><th>数量</th></tr>
+<tr><td>结构与完整性</td><td>0</td></tr>
+<tr><td>无歧义与一致性</td><td>0</td></tr>
+<tr><td>可验证与可测试</td><td>0</td></tr>
+<tr><td>数据与约束</td><td>0</td></tr>
+<tr><td>非功能与安全</td><td>0</td></tr>
+<tr><td>可追溯与变更受控</td><td>0</td></tr>
+</table></section>
+<section id="findings"><h2>问题清单（共 0 条）</h2>
+<table><tr><th style="width:52px">编号</th><th style="width:132px">规则编号</th><th style="width:64px">级别</th><th style="width:58px">行号</th><th>原文证据</th><th>问题与影响</th><th>整改建议</th></tr>
+</table></section>
+<section id="highlights"><h2>需求质量亮点</h2><table>
+<tr><th>检查项</th><th>状态</th><th>说明</th></tr>
+<tr><td>模块范围与边界</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-01</td></tr>
+<tr><td>需求可追溯</td><td class="ok">已具备</td><td>对应规则 RQ-TRACE-01</td></tr>
+<tr><td>异常与边界覆盖</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-05、RQ-FUNC-01</td></tr>
+<tr><td>字段与校验</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-04、RQ-DATA-01、RQ-DATA-02</td></tr>
+<tr><td>非功能需求</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-08、RQ-NFR-01、RQ-UNV-01</td></tr>
+<tr><td>验收标准</td><td class="ok">已具备</td><td>对应规则 RQ-STRUCT-09</td></tr>
+</table></section>
+<section id="revision"><h2>需求说明修订结果</h2>
+<p>修订版文档：<code>医院管理需求细化文档-249971145-钟驰禹-评审修订版.md</code></p>
+<h3>已自动补充内容</h3><ul>
+<li>模块范围与边界、依赖说明</li>
+<li>功能点清单（F-RV-xx）与业务规则编号（R-RV-xx）</li>
+<li>字段与校验补充表、异常与边界补充表</li>
+<li>权限与数据范围矩阵、非功能需求补充表、验收标准补充表</li>
+<li>待确认事项清单与评审变更记录</li>
+</ul>
+<h3>需人工确认项</h3><ul>
+<li>产品确认唯一性判重范围与停用生效时点</li>
+<li>开发确认依赖不可用时的提示与降级行为</li>
+<li>测试确认待确认项中标注为阻断用例设计的条目</li>
+</ul>
+</section>
+<section id="selfcheck"><h2>自校验结果</h2><table>
+<tr><th style="width:80px">编号</th><th>检查项</th><th style="width:80px">结果</th><th>说明</th></tr>
+<tr><td>SC-01</td><td>问题要素完整</td><td class="ok">通过</td><td>全部问题含规则/级别/证据/影响/建议</td></tr>
+<tr><td>SC-02</td><td>级别合法</td><td class="ok">通过</td><td>级别取值均在 阻断/严重/一般/建议 内</td></tr>
+<tr><td>SC-03</td><td>统计一致</td><td class="ok">通过</td><td>统计 0 条、清单 0 行</td></tr>
+<tr><td>SC-04</td><td>章节完整</td><td class="ok">通过</td><td>9 个章节齐全</td></tr>
+<tr><td>SC-05</td><td>标签闭合</td><td class="ok">通过</td><td>section 9/9，table 8/8，details 1/1</td></tr>
+<tr><td>SC-06</td><td>无占位残留</td><td class="ok">通过</td><td>未发现未替换标记</td></tr>
+<tr><td>SC-07</td><td>报告文件有效</td><td class="ok">通过</td><td>报告 40006 字节</td></tr>
+<tr><td>SC-08</td><td>修订版已生成</td><td class="ok">通过</td><td>修订版 24002 字节 / 原文 17328 字节</td></tr>
+<tr><td>SC-09</td><td>修订记录存在</td><td class="ok">通过</td><td>含评审变更记录章节</td></tr>
+<tr><td>SC-10</td><td>阻断项清零</td><td class="ok">通过</td><td>修订版重扫阻断项 0 个</td></tr>
+<tr><td>SC-11</td><td>问题收敛</td><td class="ok">通过</td><td>重扫严重项 0 / 原文 0</td></tr>
+<tr><td>SC-12</td><td>待确认标注</td><td class="ok">通过</td><td>自动补充项均带 [待确认]</td></tr>
+</table>
+<p>自校验结论：<b>通过</b></p>
+</section>
+<section id="basis"><h2>评审依据</h2><ul>
+<li>ISO/IEC/IEEE 29148:2018 系统工程—生命周期过程—需求工程（需求质量特征）</li>
+<li>INCOSE Requirements Quality 42 Rules（写作规则：无歧义、可验证、单一条目）</li>
+<li>GB/T 9385-2008 计算机软件需求规格说明规范</li>
+<li>ISO/IEC 25010 系统与软件质量模型（性能、安全、可靠、兼容、可维护）</li>
+<li>ISO/IEC/IEEE 29119 软件测试文档规范（验收标准与用例映射）</li>
+<li>本技能 references/评审规则库.md 中的中文模糊词词典与六级门禁</li>
+</ul></section>
+</div></body></html>
